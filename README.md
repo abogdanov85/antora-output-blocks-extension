@@ -10,6 +10,12 @@ Install it into your playbook project, pinned to a commit or tag:
 $ npm i github:abogdanov85/antora-output-blocks-extension#<commit-sha>
 ```
 
+or
+
+```console
+$ npm i github:abogdanov85/antora-output-blocks-extension#main
+```
+
 Register it in your playbook:
 
 ```yaml
@@ -64,5 +70,6 @@ Read: 6001215 rows
 ## Development
 
 ```shell
-$npm install$ npm test
+$npm install
+$ npm test
 ```

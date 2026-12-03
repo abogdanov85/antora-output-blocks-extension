@@ -14,6 +14,19 @@ function createContext () {
   return emitter
 }
 
+function createRegistryFromPlaybook (playbook) {
+  const registry = asciidoctor.Extensions.create()
+  for (const extEntry of playbook.asciidoc.extensions || []) {
+    const mod = typeof extEntry === 'string' ? require(extEntry) : extEntry
+    if (typeof mod === 'function') {
+      mod(registry)
+    } else if (mod && typeof mod.register === 'function') {
+      mod.register(registry)
+    }
+  }
+  return registry
+}
+
 test('supports [output] over literal blocks (....) without role=output', () => {
   const ctx = createContext()
   ext.register.call(ctx, { config: { role: 'output', label: 'output' } })
@@ -21,8 +34,7 @@ test('supports [output] over literal blocks (....) without role=output', () => {
   const playbook = { asciidoc: {} }
   ctx.emit('playbookBuilt', { playbook })
 
-  const registry = asciidoctor.Extensions.create()
-  playbook.asciidoc.extensions[0](registry)
+  const registry = createRegistryFromPlaybook(playbook)
 
   const adoc = [
     '[output]',
@@ -35,7 +47,10 @@ test('supports [output] over literal blocks (....) without role=output', () => {
     '....',
   ].join('\n')
 
-  const html = asciidoctor.convert(adoc, { extension_registry: registry })
+  const html = asciidoctor.convert(adoc, {
+    extension_registry: registry,
+    attributes: playbook.asciidoc.attributes,
+  })
   assert.match(html, /class="literalblock output"/)
   assert.match(html, /data-output-label="output"/)
 })
@@ -47,8 +62,7 @@ test('supports [output] over listing blocks (----) without role=output', () => {
   const playbook = { asciidoc: {} }
   ctx.emit('playbookBuilt', { playbook })
 
-  const registry = asciidoctor.Extensions.create()
-  playbook.asciidoc.extensions[0](registry)
+  const registry = createRegistryFromPlaybook(playbook)
 
   const adoc = [
     '[output]',
@@ -58,7 +72,10 @@ test('supports [output] over listing blocks (----) without role=output', () => {
     '----',
   ].join('\n')
 
-  const html = asciidoctor.convert(adoc, { extension_registry: registry })
+  const html = asciidoctor.convert(adoc, {
+    extension_registry: registry,
+    attributes: playbook.asciidoc.attributes,
+  })
   assert.match(html, /class="listingblock output"/)
   assert.match(html, /data-output-label="output"/)
 })
@@ -70,10 +87,12 @@ test('omits label attribute when label is set to false', () => {
   const playbook = { asciidoc: {} }
   ctx.emit('playbookBuilt', { playbook })
 
-  const registry = asciidoctor.Extensions.create()
-  playbook.asciidoc.extensions[0](registry)
+  const registry = createRegistryFromPlaybook(playbook)
 
-  const html = asciidoctor.convert('[output]\n----\ntext\n----', { extension_registry: registry })
+  const html = asciidoctor.convert('[output]\n----\ntext\n----', {
+    extension_registry: registry,
+    attributes: playbook.asciidoc.attributes,
+  })
   assert.match(html, /class="listingblock output"/)
   assert.doesNotMatch(html, /data-output-label=/)
 })
@@ -85,12 +104,14 @@ test('converts test/test.adoc with [output] blocks styled and [source] blocks un
   const playbook = { asciidoc: {} }
   ctx.emit('playbookBuilt', { playbook })
 
-  const registry = asciidoctor.Extensions.create()
-  playbook.asciidoc.extensions[0](registry)
+  const registry = createRegistryFromPlaybook(playbook)
 
   const adocPath = path.join(__dirname, 'test.adoc')
   const adoc = fs.readFileSync(adocPath, 'utf8')
-  const html = asciidoctor.convert(adoc, { extension_registry: registry })
+  const html = asciidoctor.convert(adoc, {
+    extension_registry: registry,
+    attributes: playbook.asciidoc.attributes,
+  })
 
   t.diagnostic('HTML output for test/test.adoc:\n' + html)
 
