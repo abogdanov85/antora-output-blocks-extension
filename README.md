@@ -34,18 +34,15 @@ antora:
 
 ## Authoring in AsciiDoc
 
-Mark output blocks with the configured role (by default `output`):
+Use `[output]` directly above a listing (`----`) or literal (`....`) block:
 
 ```asciidoc
-
-[source,output,role=output]
+[output]
 ----
 First batch: 500000 rows
 Read: 6001215 rows
 ----
 ```
-
-Or with a literal/listing block using `[output]`:
 
 ```asciidoc
 [output]
