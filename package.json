@@ -1,0 +1,28 @@
+{
+  "name": "antora-output-blocks-extension",
+  "version": "0.1.0",
+  "description": "Antora extension for styling and labeling output blocks in AsciiDoc documentation",
+  "main": "lib/index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "antora",
+    "antora-extension",
+    "asciidoctor",
+    "output-block",
+    "documentation"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@antora/content-aggregator": "^3.0.0",
+    "@antora/logger": "^3.0.0",
+    "@asciidoctor/core": "^2.2.0"
+  },
+  "devDependencies": {
+    "@asciidoctor/core": "^2.2.0"
+  }
+}
