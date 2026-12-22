@@ -1,6 +1,23 @@
 # Antora Output Blocks Extension
 
-Adds dedicated output block styling and optional hover/corner labels to [Antora](https://antora.org) sites for AsciiDoc documentation (such as REPL output, SQL query results, or notebook cell outputs).
+Adds dedicated output block styling, and configurable labels to [Antora](https://antora.org) sites for AsciiDoc documentation.
+
+## How It Works
+
+* Registers `asciidoctor-extension.js` during `playbookBuilt` and exposes `output-blocks-role`, `output-blocks-label`, and `output-blocks-background-color` as AsciiDoc attributes.
+* Generates and publishes a stylesheet (default `_/css/output-block.css`) with sanitized background colors and rules scoped to `output`, `.output-block`, and any configured `role`.
+* Injects `.source-toolbox` (label + copy button with `Copied` feedback) into matching listing and literal blocks, and appends the clipboard script before `</body>` if not already present.
+
+## Example screenshots
+
+Output blocks with `seashell` background color:
+
+![example](images/screen_1.png)
+
+Output blocks with `"#fefefe"` background color:
+
+![example](images/screen_2.png)
+
 
 ## Usage
 
@@ -34,14 +51,14 @@ antora:
     - require: antora-output-blocks-extension
       role: output                       # block style/role name to treat as an output block (default: "output")
       label: output                      # hover/corner label text; set to false to disable (default: "output")
-      background_color: seashell         # background color for output blocks (default: "seashell")
+      background_color: seashell         # background color for output blocks (named color, #hex, rgb/rgba/hsl/hsla, or var(--...), default: "seashell")
       inject_css: true                   # publish default stylesheet into the site catalog (default: true)
       css_path: _/css/output-block.css   # output path for generated stylesheet (default: "_/css/output-block.css")
 ```
 
 ## Authoring in AsciiDoc
 
-Use `[output]` directly above a listing (`----`) or literal (`....`) block:
+Use `[output]` (or your configured `role`, e.g. `[output_test]`) directly above a listing (`----`) or literal (`....`) block:
 
 ```asciidoc
 [output]
