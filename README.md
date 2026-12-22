@@ -21,7 +21,7 @@ Output block with `"#fefefe"` background color after standard code block:
 
 ## Usage
 
-Install it into your playbook project, pinned to a commit or tag:
+Run the install command inside an existing Antora playbook project (where `package.json` already exists), pinned to a tag or commit SHA:
 
 ```console
 $ npm i github:abogdanov85/antora-output-blocks-extension#main
@@ -87,7 +87,11 @@ Read: 6001215 rows
 
 ## Development
 
+Clone the repository and run the test suite inside the cloned directory:
+
 ```shell
+$ git clone https://github.com/abogdanov85/antora-output-blocks-extension.git
+$ cd antora-output-blocks-extension
 $ npm install
 $ npm test
 ```
