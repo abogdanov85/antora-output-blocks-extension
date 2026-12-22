@@ -10,11 +10,11 @@ Adds dedicated output block styling and configurable labels to [Antora](https://
 
 ## Example screenshots
 
-Output blocks with `seashell` background color:
+Output blocks with `seashell` background color after standard code blocks:
 
 > ![example 1](images/screen_1.png)
 
-Output blocks with `"#fefefe"` background color:
+Output block with `"#fefefe"` background color after standard code block:
 
 > ![example 2](images/screen_2.png)
 
