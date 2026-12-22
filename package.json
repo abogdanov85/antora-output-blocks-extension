@@ -15,11 +15,9 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "peerDependencies": {
-    "@antora/content-aggregator": "^3.0.0",
-    "@antora/logger": "^3.0.0",
     "@asciidoctor/core": "^2.2.0"
   },
   "devDependencies": {
