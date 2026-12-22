@@ -1,6 +1,6 @@
 # Antora Output Blocks Extension
 
-Adds dedicated output block styling, and configurable labels to [Antora](https://antora.org) sites for AsciiDoc documentation.
+Adds dedicated output block styling and configurable labels to [Antora](https://antora.org) sites for AsciiDoc documentation.
 
 ## How It Works
 
@@ -24,13 +24,13 @@ Output blocks with `"#fefefe"` background color:
 Install it into your playbook project, pinned to a commit or tag:
 
 ```console
-$ npm i github:abogdanov85/antora-output-blocks-extension#<commit-sha>
+$ npm i github:abogdanov85/antora-output-blocks-extension#main
 ```
 
 or
 
 ```console
-$ npm i github:abogdanov85/antora-output-blocks-extension#main
+$ npm i github:abogdanov85/antora-output-blocks-extension#<commit-sha>
 ```
 
 Register it in your playbook:
@@ -58,7 +58,7 @@ antora:
 
 ## Authoring in AsciiDoc
 
-Use `[output]` (or your configured `role`, e.g. `[output_test]`) directly above a listing (`----`) or literal (`....`) block:
+Use `[output]` (or your configured `role`, e.g. `[result]`) directly above a listing (`----`) or literal (`....`) block:
 
 ```asciidoc
 [output]
@@ -82,12 +82,12 @@ Read: 6001215 rows
 
 ## Requirements
 
-* Antora 3 (`@antora/content-aggregator` / `@antora/logger` peer API)
+* Antora 3
 * Asciidoctor core (`@asciidoctor/core`)
 
 ## Development
 
 ```shell
-$npm install
+$ npm install
 $ npm test
 ```
