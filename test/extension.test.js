@@ -141,3 +141,84 @@ test('injects stylesheet into contentCatalog on contentAggregated', () => {
   assert.equal(addedFiles[0].out.path, '_/css/output-block.css')
   assert.match(addedFiles[0].contents.toString('utf8'), /\.doc \.listingblock\.output/)
 })
+
+test('adds stylesheet to siteCatalog and injects relative link tags into contentCatalog pages on beforePublish', () => {
+  const ctx = createContext()
+  ext.register.call(ctx, { config: { inject_css: true, css_path: '_/css/output-block.css' } })
+
+  const siteFiles = []
+  const siteCatalog = {
+    getFiles: () => siteFiles,
+    addFile (file) {
+      siteFiles.push(file)
+    },
+  }
+
+  const rootPage = {
+    out: { path: 'index.html' },
+    contents: Buffer.from('<html><head><title>Root</title></head><body></body></html>', 'utf8'),
+  }
+  const nestedPage = {
+    out: { path: 'ru/stable/index.html' },
+    contents: Buffer.from('<html><head><title>RU</title></head><body></body></html>', 'utf8'),
+  }
+  const deepPage = {
+    out: { path: 'ru/stable/manual/query.html' },
+    contents: Buffer.from('<html><head><title>Deep</title></head><body></body></html>', 'utf8'),
+  }
+  const noHeadPage = {
+    out: { path: 'ru/stable/fragment.html' },
+    contents: Buffer.from('<div>fragment</div>', 'utf8'),
+  }
+  const emptyPage = {
+    out: { path: 'ru/stable/empty.html' },
+    contents: null,
+  }
+
+  const contentCatalog = {
+    findBy: ({ family }) => (family === 'page' ? [rootPage, nestedPage, deepPage, noHeadPage, emptyPage] : []),
+  }
+
+  ctx.emit('beforePublish', { contentCatalog, siteCatalog })
+
+  const cssFiles = siteFiles.filter((f) => f.out && f.out.path === '_/css/output-block.css')
+  assert.equal(cssFiles.length, 1)
+  assert.match(cssFiles[0].contents.toString('utf8'), /background: seashell !important/)
+
+  assert.match(rootPage.contents.toString('utf8'), /<link rel="stylesheet" href="_\/css\/output-block\.css">\n<\/head>/)
+  assert.match(nestedPage.contents.toString('utf8'), /<link rel="stylesheet" href="\.\.\/\.\.\/_\/css\/output-block\.css">\n<\/head>/)
+  assert.match(deepPage.contents.toString('utf8'), /<link rel="stylesheet" href="\.\.\/\.\.\/\.\.\/_\/css\/output-block\.css">\n<\/head>/)
+  assert.equal(noHeadPage.contents.toString('utf8'), '<div>fragment</div>')
+  assert.equal(emptyPage.contents, null)
+})
+
+test('beforePublish is idempotent across repeated invocations', () => {
+  const ctx = createContext()
+  ext.register.call(ctx, { config: { inject_css: true, css_path: '_/css/output-block.css' } })
+
+  const siteFiles = []
+  const siteCatalog = {
+    getFiles: () => siteFiles,
+    addFile (file) {
+      siteFiles.push(file)
+    },
+  }
+
+  const page = {
+    out: { path: 'ru/stable/index.html' },
+    contents: Buffer.from('<html><head></head><body></body></html>', 'utf8'),
+  }
+  const contentCatalog = {
+    findBy: ({ family }) => (family === 'page' ? [page] : []),
+  }
+
+  ctx.emit('beforePublish', { contentCatalog, siteCatalog })
+  ctx.emit('beforePublish', { contentCatalog, siteCatalog })
+
+  const cssFiles = siteFiles.filter((f) => f.out && f.out.path === '_/css/output-block.css')
+  assert.equal(cssFiles.length, 1)
+
+  const html = page.contents.toString('utf8')
+  const matches = html.match(/output-block\.css/g) || []
+  assert.equal(matches.length, 1)
+})

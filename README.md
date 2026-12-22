@@ -34,6 +34,7 @@ antora:
     - require: antora-output-blocks-extension
       role: output                       # block style/role name to treat as an output block (default: "output")
       label: output                      # hover/corner label text; set to false to disable (default: "output")
+      background_color: seashell         # background color for output blocks (default: "seashell")
       inject_css: true                   # publish default stylesheet into the site catalog (default: true)
       css_path: _/css/output-block.css   # output path for generated stylesheet (default: "_/css/output-block.css")
 ```
