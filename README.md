@@ -1,6 +1,6 @@
 # Antora Output Blocks Extension
 
-Adds dedicated output block styling and configurable labels to [Antora](https://antora.org) sites for AsciiDoc documentation.
+Adds dedicated output block styling and configurable labels to [Antora](https://antora.org) sites for [AsciiDoc](https://asciidoc.org) documentation.
 
 ## How It Works
 
